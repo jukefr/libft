@@ -46,6 +46,7 @@ re: fclean all
 
 test: all
 	cc main.c -L. -lft -o main
+	make clean
 	./main
 
 .PHONY: all clean fclean re
