@@ -28,9 +28,6 @@ OBJS := $(SRCS:.c=.o)
 
 all: $(NAME)
 
-create:
-	touch $(OBJS)
-
 $(NAME): $(OBJS)
 	ar -r -c -s $(NAME) $(OBJS)
 
