@@ -11,19 +11,16 @@
 /* ************************************************************************** */
 
 #include <stddef.h>
+#include <stdint.h>
 
 void	*ft_memset(void *s, int c, size_t n)
 {
 	size_t	counter;
 
-	if (!s)
-	{
-		return (NULL);
-	}
 	counter = 0;
 	while (counter < n)
 	{
-		*(int *)(s + counter) = c;
+		*(uint8_t *)(s + counter) = c;
 		counter++;
 	}
 	return (s);
