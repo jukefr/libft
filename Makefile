@@ -39,14 +39,16 @@ $(NAME): $(OBJS)
 %.o: %.c libft.h
 	cc -Wall -Wextra -Werror -I. -c -o $@ $<
 
-%.test.c: all clean
-	cc $@ -L. -lft -o $(@:.test.c=).out
-	./$(@:.test.c=).out
+%.test.c: all
+	cc $@ -L. -lft -lunity -o $(@:.test.c=).out
+	./$(@:.test.c=.out)
+	rm -f $(@:.test.c=.out)
 
-test: $(TSTS)
+test-lib: unity.c
+	cc -Wall -Wextra -Werror -c -o unity.o unity.c -D UNITY_OUTPUT_COLOR
+	ar -r -c -s libunity.a unity.o
 
-test-clean:
-	rm -f $(TSTS_BIN)
+test: test-lib $(TSTS) clean
 
 clean:
 	rm -f $(OBJS)
