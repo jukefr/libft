@@ -25,7 +25,7 @@ int		ft_toupper(int c);
 int		ft_tolower(int c);
 void	*ft_memset(void *s, int c, size_t n);
 void	ft_bzero(void *s, size_t n);
-void	*memcpy(void *s1, const void *s2, size_t n);
-void	*memmove(void *s1, const void *s2, size_t n);
+void	*ft_memcpy(void *s1, const void *s2, size_t n);
+void	*ft_memmove(void *s1, const void *s2, size_t n);
 
 #endif

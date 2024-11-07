@@ -6,14 +6,14 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 18:52:58 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/06 20:07:41 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/07 12:35:51 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
 #include <stdint.h>
 
-void	*memcpy(void *s1, const void *s2, size_t n)
+void	*ft_memcpy(void *s1, const void *s2, size_t n)
 {
 	size_t	counter;
 
