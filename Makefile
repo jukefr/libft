@@ -39,6 +39,9 @@ $(NAME): $(OBJS)
 %.o: %.c libft.h
 	cc -Wall -Wextra -Werror -I. -c -o $@ $<
 
+lint:
+	norminette $(SRCS)
+
 %.test.c: all
 	cc $@ -L. -lft -lunity -o $(@:.test.c=).out
 	./$(@:.test.c=.out)
