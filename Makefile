@@ -28,6 +28,9 @@ SRCS := \
 
 OBJS := $(SRCS:.c=.o)
 
+TSTS := $(SRCS:.c=.test.c)
+TSTS_BIN := $(SRCS:.c=.out)
+
 all: $(NAME)
 
 $(NAME): $(OBJS)
@@ -36,6 +39,15 @@ $(NAME): $(OBJS)
 %.o: %.c libft.h
 	cc -Wall -Wextra -Werror -I. -c -o $@ $<
 
+%.test.c: all clean
+	cc $@ -L. -lft -o $(@:.test.c=).out
+	./$(@:.test.c=).out
+
+test: $(TSTS)
+
+test-clean:
+	rm -f $(TSTS_BIN)
+
 clean:
 	rm -f $(OBJS)
 
@@ -43,10 +55,5 @@ fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
-
-test: all
-	cc main.c -L. -lft -o main
-	make clean
-	./main
 
 .PHONY: all clean fclean re
