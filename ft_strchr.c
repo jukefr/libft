@@ -6,12 +6,28 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/08 14:39:20 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/08 14:40:07 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/08 15:33:39 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// char	*ft_strchr(const char *s, int c);
+#include <stddef.h>
 
-// char	*ft_strchr(const char *s, int c)
-// {
-// }
+char	*ft_strchr(const char *s, int c);
+
+char	*ft_strchr(const char *s, int c)
+{
+	size_t	counter;
+
+	counter = 0;
+	while (s[counter])
+	{
+		if (s[counter] == c)
+		{
+			return ((char *)(s + counter));
+		}
+		counter++;
+	}
+	if (s[counter] == '\0' && c == '\0')
+		return ((char *)(s + counter));
+	return (NULL);
+}

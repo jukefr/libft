@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/08 11:32:32 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/08 14:37:39 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/08 15:34:08 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,9 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	src_size = ft_strlen(src);
 	dst_size = ft_strlen(dst);
 	if (size <= 0)
-	{
 		return (src_size);
-	}
 	if (src_size == 0)
-	{
 		return (dst_size);
-	}
 	counter = dst_size;
 	while (counter < size - 1 && src[counter - dst_size])
 	{
@@ -50,9 +46,7 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 		counter++;
 	}
 	if (dst_size > size)
-	{
 		return (src_size + size);
-	}
 	dst[counter] = '\0';
 	return (dst_size + src_size);
 }
