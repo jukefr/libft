@@ -43,7 +43,7 @@ lint:
 	norminette $(SRCS)
 
 %.test.c: all
-	cc $@ -L. -lft -lunity -lbsd -o $(@:.test.c=).out
+	cc $@ -g3 -L. -lft -lunity -lbsd -o $(@:.test.c=).out
 	./$(@:.test.c=.out)
 	rm -f $(@:.test.c=.out)
 
