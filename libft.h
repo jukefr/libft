@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 15:11:51 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/11 13:51:18 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/11 14:20:52 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,5 +37,6 @@ int		ft_memcmp(const void *s1, const void *s2, size_t n);
 char	*ft_strnstr(const char *big, const char *little, size_t len);
 int		ft_atoi(const char *nptr);
 void	*ft_calloc(size_t nelem, size_t elsize);
+char	*ft_strdup(const char *s);
 
 #endif
