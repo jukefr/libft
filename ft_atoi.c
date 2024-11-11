@@ -63,7 +63,7 @@ int	ft_atoi(const char *nptr)
 		}
 		counter++;
 	}
-	while (nptr[counter] && ft_isdigit(nptr[counter]))
+	while (ft_isdigit(nptr[counter]))
 	{
 		total = total * 10 + (nptr[counter] - '0');
 		counter++;
