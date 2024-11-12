@@ -21,7 +21,7 @@ char	*ft_strchr(const char *s, int c)
 	counter = 0;
 	while (s[counter])
 	{
-		if (s[counter] == c)
+		if (s[counter] == (unsigned char)c)
 		{
 			return ((char *)(s + counter));
 		}

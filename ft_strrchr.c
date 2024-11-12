@@ -37,7 +37,7 @@ char	*ft_strrchr(const char *s, int c)
 	counter = 0;
 	while (s[(len - 1) - counter])
 	{
-		if (s[(len - 1) - counter] == c)
+		if (s[(len - 1) - counter] == (unsigned char)c)
 		{
 			return ((char *)(s + ((len - 1) - counter)));
 		}

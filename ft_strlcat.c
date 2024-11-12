@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include <stddef.h>
-#include <stdio.h>
 
 static size_t	ft_strlen(const char *s)
 {

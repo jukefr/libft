@@ -55,7 +55,8 @@ lint:
 
 %.test.c: all
 	cc -Wall -Wextra -Werror $@ -g3 -L. -lft -lunity -lbsd -o $(@:.test.c=).out
-	./$(@:.test.c=.out)
+	# ./$(@:.test.c=.out)
+	valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
 	rm -f $(@:.test.c=.out)
 
 test-lib: unity.c
