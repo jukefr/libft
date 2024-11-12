@@ -22,7 +22,7 @@ int	ft_memcmp(const void *s1, const void *s2, size_t n)
 		return (0);
 	counter = 0;
 	while (counter < n - 1 && *(unsigned char *)(s1
-			+ counter) == *(unsigned char *)(s2 + counter))
+		+ counter) == *(unsigned char *)(s2 + counter))
 	{
 		counter++;
 	}
