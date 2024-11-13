@@ -39,9 +39,6 @@ SRCS := \
 
 OBJS := $(SRCS:.c=.o)
 
-TSTS := $(SRCS:.c=.test.c)
-TSTS_BIN := $(SRCS:.c=.out)
-
 all: $(NAME)
 
 $(NAME): $(OBJS)
@@ -53,18 +50,6 @@ $(NAME): $(OBJS)
 lint:
 	norminette $(SRCS)
 
-%.test.c: all test-lib
-	cc -Wall -Wextra -Werror $@ -g3 -L. -lunity -lbsd -o $(@:.test.c=).out
-	# ./$(@:.test.c=.out)
-	valgrind -q --leak-check=full --exit-on-first-error=yes --error-exitcode=1 ./$(@:.test.c=.out)
-	rm -f $(@:.test.c=.out)
-
-test-lib: unity.c
-	cc -Wall -Wextra -Werror -c -o unity.o unity.c -D UNITY_OUTPUT_COLOR
-	ar -r -c -s libunity.a unity.o
-
-test: all test-lib $(TSTS) clean
-
 clean:
 	rm -f $(OBJS)
 
@@ -73,4 +58,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re test-lib test lint
+.PHONY: all clean fclean re lint

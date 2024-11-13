@@ -6,11 +6,12 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 12:09:46 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/11 12:26:16 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/13 11:46:45 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stddef.h>
+#include <stdio.h>
 
 static size_t	ft_strlen(const char *s)
 {
@@ -45,10 +46,12 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 	size_t	little_len;
 
 	if (little[0] == '\0')
-		return ((char *)(big));
-	counter = 0;
+		return ((char *)big);
 	little_len = ft_strlen(little);
-	while (counter < len - little_len)
+	if (len < little_len)
+		return (NULL);
+	counter = 0;
+	while (counter <= len - little_len && big[counter])
 	{
 		if (ft_strncmp(big + counter, little, little_len) == 0)
 		{
