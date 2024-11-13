@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/13 13:18:41 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 15:29:12 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/13 15:34:18 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,8 +101,3 @@ char	*ft_itoa(int n)
 	r[size] = '\0';
 	return (r);
 }
-
-// int	main(void)
-// {
-// 	printf("%s\n", ft_itoa(-12345));
-// }
