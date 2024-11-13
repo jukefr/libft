@@ -59,7 +59,7 @@ static int	ft_nbr_size(int n)
 	return (size);
 }
 
-static void	ft_itoa(int n, char *r)
+static void	ft_itoa_r(int n, char *r)
 {
 	int	size;
 	int	counter;
@@ -93,7 +93,7 @@ void	ft_putnbr_fd(int n, int fd)
 	char	r[12];
 	int		counter;
 
-	ft_itoa(n, r);
+	ft_itoa_r(n, r);
 	counter = 0;
 	while (r[counter])
 	{
