@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 18:52:58 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/07 12:35:51 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 20:19:30 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	*ft_memcpy(void *s1, const void *s2, size_t n)
 {
 	size_t	counter;
 
+	if (!s1 && !s2)
+		return (NULL);
 	counter = 0;
 	while (counter < n)
 	{
