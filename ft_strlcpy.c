@@ -6,25 +6,14 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/07 18:35:54 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/08 12:43:56 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:23:13 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stddef.h>
 
-static size_t	ft_strlen(const char *s)
-{
-	size_t	counter;
-
-	counter = 0;
-	while (s[counter])
-	{
-		counter++;
-	}
-	return (counter);
-}
-
-size_t			ft_strlcpy(char *dst, const char *src, size_t size);
+size_t	ft_strlcpy(char *dst, const char *src, size_t size);
 
 size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {

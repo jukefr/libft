@@ -6,21 +6,14 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/13 16:49:03 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 17:00:17 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:24:51 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <unistd.h>
 
-static void	ft_putchar_fd(char c, int fd)
-{
-	size_t	res;
-
-	res = write(fd, &c, 1);
-	(void)res;
-}
-
-void		ft_putstr_fd(char *s, int fd);
+void	ft_putstr_fd(char *s, int fd);
 
 void	ft_putstr_fd(char *s, int fd)
 {

@@ -6,24 +6,13 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/12 14:13:48 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/12 17:27:43 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:24:02 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stddef.h>
 #include <stdlib.h>
-
-static size_t	ft_strlen(const char *s)
-{
-	size_t	counter;
-
-	counter = 0;
-	while (s[counter])
-	{
-		counter++;
-	}
-	return (counter);
-}
 
 static char	*ft_handle_big_start(void)
 {
@@ -36,7 +25,7 @@ static char	*ft_handle_big_start(void)
 	return (r);
 }
 
-char			*ft_substr(char const *s, unsigned int start, size_t len);
+char		*ft_substr(char const *s, unsigned int start, size_t len);
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {

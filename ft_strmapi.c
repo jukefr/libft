@@ -6,26 +6,15 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/13 15:44:32 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 15:48:22 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:25:56 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stddef.h>
 #include <stdlib.h>
 
-static size_t	ft_strlen(const char *s)
-{
-	size_t	counter;
-
-	counter = 0;
-	while (s[counter])
-	{
-		counter++;
-	}
-	return (counter);
-}
-
-char			*ft_strmapi(char const *s, char (*f)(unsigned int, char));
+char	*ft_strmapi(char const *s, char (*f)(unsigned int, char));
 
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {

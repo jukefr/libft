@@ -6,24 +6,13 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 18:46:14 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/12 18:21:23 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:26:20 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stddef.h>
 #include <stdlib.h>
-
-static size_t	ft_strlen(const char *s)
-{
-	size_t	counter;
-
-	counter = 0;
-	while (s[counter])
-	{
-		counter++;
-	}
-	return (counter);
-}
 
 static int	ft_is_in_set(const char c, const char *set)
 {

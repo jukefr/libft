@@ -6,10 +6,11 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 12:33:05 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/11 13:41:15 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:27:33 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stddef.h>
 
 static int	ft_issign(const char c)
@@ -17,15 +18,6 @@ static int	ft_issign(const char c)
 	if (c == '-' || c == '+')
 	{
 		return (1);
-	}
-	return (0);
-}
-
-static int	ft_isdigit(int c)
-{
-	if (c >= '0' && c <= '9')
-	{
-		return (2048);
 	}
 	return (0);
 }

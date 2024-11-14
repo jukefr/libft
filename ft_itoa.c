@@ -6,27 +6,14 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/13 13:18:41 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 15:34:18 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:29:03 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <limits.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-static void	*ft_memcpy(void *s1, const void *s2, size_t n)
-{
-	size_t	counter;
-
-	counter = 0;
-	while (counter < n)
-	{
-		*(uint8_t *)(s1 + counter) = *(uint8_t *)(s2 + counter);
-		counter++;
-	}
-	return (s1);
-}
 
 static char	*ft_handle_zero_and_int_min(int n)
 {

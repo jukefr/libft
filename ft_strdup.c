@@ -6,40 +6,15 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 17:28:52 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/11 17:58:49 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:26:49 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <stddef.h>
-#include <stdint.h>
 #include <stdlib.h>
 
-static size_t	ft_strlen(const char *s)
-{
-	size_t	counter;
-
-	counter = 0;
-	while (s[counter])
-	{
-		counter++;
-	}
-	return (counter);
-}
-
-static void	*ft_memcpy(void *s1, const void *s2, size_t n)
-{
-	size_t	counter;
-
-	counter = 0;
-	while (counter < n)
-	{
-		*(uint8_t *)(s1 + counter) = *(uint8_t *)(s2 + counter);
-		counter++;
-	}
-	return (s1);
-}
-
-char			*ft_strdup(const char *s);
+char	*ft_strdup(const char *s);
 
 char	*ft_strdup(const char *s)
 {

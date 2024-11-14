@@ -6,21 +6,13 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/12 16:15:41 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/13 17:50:09 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:29:35 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
 #include <limits.h>
-#include <stdio.h>
 #include <unistd.h>
-
-static void	ft_putchar_fd(char c, int fd)
-{
-	size_t	res;
-
-	res = write(fd, &c, 1);
-	(void)res;
-}
 
 static void	ft_handle_zero_or_int_max(int n, char *r)
 {
