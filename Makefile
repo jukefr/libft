@@ -35,20 +35,26 @@ SRCS := \
 	ft_putstr_fd.c \
 	ft_putendl_fd.c \
 	ft_putnbr_fd.c
-	
 
 OBJS := $(SRCS:.c=.o)
 
+BONUS := \
+	ft_lstnew_bonus.c \
+	ft_lstadd_front_bonus.c \
+	ft_lstsize_bonus.c
+
+BONUS_OBJS := $(BONUS:.c=.o)
+
 all: $(NAME)
+
+bonus: all $(BONUS_OBJS)
+	ar -r -c -s $(NAME) $(BONUS_OBJS)
 
 $(NAME): $(OBJS)
 	ar -r -c -s $(NAME) $(OBJS)
 
 %.o: %.c libft.h
 	cc -Wall -Wextra -Werror -I. -c -o $@ $<
-
-lint:
-	norminette $(SRCS)
 
 clean:
 	rm -f $(OBJS)
@@ -58,4 +64,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re lint
+.PHONY: all bonus clean fclean re
