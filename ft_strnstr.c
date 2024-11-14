@@ -6,13 +6,12 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 12:09:46 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/14 22:28:00 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 22:34:51 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include <stddef.h>
-#include <stdio.h>
 
 char	*ft_strnstr(const char *big, const char *little, size_t len);
 
