@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 15:11:51 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/14 22:01:19 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 23:37:42 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,6 @@
 # define LIBFT_H
 
 # include <stddef.h>
-
-typedef struct s_split_counters
-{
-	size_t			word_count;
-	size_t			total_index;
-	size_t			total_word_counter;
-	size_t			single_word_index;
-}					t_split_counters;
 
 typedef struct s_list
 {

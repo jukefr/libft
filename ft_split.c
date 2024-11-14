@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/12 18:22:16 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/12 20:36:41 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/14 23:37:15 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,56 +55,59 @@ static void	*ft_free_words(char **r, size_t total_word_counter)
 	return (NULL);
 }
 
-static void	*ft_split_word(const char *s, char c, char **r,
-		t_split_counters *counters)
+static int	ft_next_word(const char *s, char c, size_t *index, char **word)
 {
-	const char	*start;
-	const char	*end;
+	size_t	counter;
+	size_t	start;
+	size_t	end;
 
-	while (ft_is_separator(s[counters->total_index], c)
-		&& s[counters->total_index])
-		counters->total_index++;
-	start = (s + counters->total_index);
-	while (!ft_is_separator(s[counters->total_index], c)
-		&& s[counters->total_index])
-		counters->total_index++;
-	end = (s + counters->total_index);
-	r[counters->total_word_counter] = malloc((end - start + 1) * sizeof(char));
-	if (!r[counters->total_word_counter])
-		return (NULL);
-	counters->single_word_index = 0;
-	while (start < end)
+	while (s[*index] && ft_is_separator(s[*index], c))
+		(*index)++;
+	start = *index;
+	while (s[*index] && !ft_is_separator(s[*index], c))
+		(*index)++;
+	end = *index;
+	if (start == end)
+		return (0);
+	*word = malloc((end - start + 1) * sizeof(char));
+	if (!*word)
+		return (-1);
+	counter = 0;
+	while (counter < end - start)
 	{
-		r[counters->total_word_counter][counters->single_word_index] = *start;
-		start++;
-		counters->single_word_index++;
+		(*word)[counter] = s[start + counter];
+		counter++;
 	}
-	r[counters->total_word_counter][counters->single_word_index] = '\0';
-	return (r);
+	(*word)[counter] = 0;
+	return (1);
 }
 
 char			**ft_split(char const *s, char c);
 
 char	**ft_split(char const *s, char c)
 {
-	char				**r;
-	t_split_counters	counters;
-	char				**split_result;
+	char	**splitted;
+	size_t	counter;
+	size_t	index;
+	char	*word;
+	int		next_result;
 
-	counters.word_count = ft_count_words(s, c);
-	r = malloc((counters.word_count + 1) * sizeof(char *));
-	if (!r)
+	splitted = malloc((ft_count_words(s, c) + 1) * sizeof(char *));
+	if (!splitted)
 		return (NULL);
-	counters.total_index = 0;
-	counters.total_word_counter = 0;
-	while (counters.word_count > 0)
+	counter = 0;
+	if (ft_count_words(s, c))
 	{
-		split_result = ft_split_word(s, c, r, &counters);
-		if (!split_result)
-			return (ft_free_words(r, counters.total_word_counter));
-		counters.total_word_counter++;
-		counters.word_count--;
+		index = 0;
+		while (s[index])
+		{
+			next_result = ft_next_word(s, c, &index, &word);
+			if (next_result == 1)
+				splitted[counter++] = word;
+			else if (next_result == -1)
+				return (ft_free_words(splitted, counter));
+		}
 	}
-	r[counters.total_word_counter] = NULL;
-	return (r);
+	splitted[ft_count_words(s, c)] = 0;
+	return (splitted);
 }
