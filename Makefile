@@ -1,6 +1,8 @@
-# This should be copy pasted inside the wanted projects
 
 FLAGS 				:= -Wall -Werror -Wextra
+
+#=================================================================
+# This should be copy pasted inside the wanted projects
 
 LIBFT_NAME 			:= libft/libft.a
 LIBFT_SOURCES 		:= ft_isalpha.c ft_isdigit.c ft_isalnum.c \
@@ -26,3 +28,16 @@ $(LIBFT_NAME): $(LIBFT_OBJECTS)
 libft/%.o: libft/%.c libft/libft.h
 	cc $(FLAGS) -c $< -o $@
 
+#=================================================================
+# Following rules also included for completion sake
+all: $(LIBFT_NAME)
+
+clean:
+	rm -rf $(LIBFT_OBJECTS)
+
+fclean: clean
+	rm -rf $(LIBFT_NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
